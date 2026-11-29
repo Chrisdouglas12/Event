@@ -1,8 +1,3 @@
-/**
- * Master Design Tokens for IHGC 2026.
- * Derived from KILO design reference screenshots (/design-reference).
- * Centralized for easy swappability when Horemow brand assets are finalized.
- */
 export const DESIGN_TOKENS = {
   colors: {
     mint: {

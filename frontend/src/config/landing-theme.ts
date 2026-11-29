@@ -1,10 +1,3 @@
-/**
- * Single source of truth for the landing experience.
- *
- * Every marketing surface (intro, globe, countdown, scroll trace, cards and
- * dividers) reads from this file so the palette, motion and layering stay in
- * sync. Values are also mirrored as CSS custom properties in globals.css.
- */
 export const LANDING_THEME = {
   colors: {
     mint: "#8EE3D6",

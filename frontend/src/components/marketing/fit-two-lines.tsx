@@ -12,15 +12,6 @@ type FitTwoLinesProps = {
   lines?: number;
 };
 
-/**
- * Shows `text` in at most `lines` lines on every screen.
- *
- * It starts at the font size your classes give it and only shrinks (in 0.5px
- * steps) when the text would need more lines. It re-fits when the width
- * changes, when fonts finish loading and when the text changes (e.g. the theme
- * is edited in settings). As a last resort, line-clamp cuts it with "…" so it
- * can never grow past the limit.
- */
 export function FitTwoLines({ text, className = "", minFont = 10, lines = 2 }: FitTwoLinesProps) {
   const ref = useRef<HTMLDivElement>(null);
 

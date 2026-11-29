@@ -25,14 +25,6 @@ type DragState = {
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const degrees = (value: number) => `${Math.round(value * 45)}°`;
 
-/**
- * Small edge grip that lets the visitor orbit the WebGL journey filament.
- *
- * It never renders scroll state: progress is written straight to the HUD DOM,
- * and the yaw/pitch live in journeyControls so LandingDepth can read them once
- * per frame. The optional progress provider keeps this usable in the SPA,
- * where no LandingProgressProvider is mounted.
- */
 export function JourneyHandle() {
   const progressApi = useOptionalLandingProgress();
 

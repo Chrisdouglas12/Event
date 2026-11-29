@@ -1,10 +1,3 @@
-/**
- * Location options for registration.
- *
- * The country list follows the ISO 3166-1 taxonomy (independent states plus
- * the commonly selected territories), kept in one place so search, validation
- * and analytics all use the same labels.
- */
 
 export const NIGERIA = "Nigeria";
 

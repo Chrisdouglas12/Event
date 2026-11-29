@@ -1,7 +1,3 @@
-/**
- * Client-side ticket artwork shared by the payment-status and ticket pages.
- * The same canvas powers the PNG and PDF downloads so both look identical.
- */
 import QRCode from "qrcode";
 
 export type Ticket = {
@@ -212,7 +208,6 @@ export async function renderTicketCanvas(ticket: Ticket, qr: string): Promise<HT
   return canvas;
 }
 
-/** Group ticket uses the same layout as a regular ticket, with group details. */
 export async function renderGroupTicketCanvas(
   group: GroupTicket,
   order: TicketOrder,

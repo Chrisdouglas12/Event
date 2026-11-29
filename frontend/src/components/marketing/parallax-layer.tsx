@@ -10,11 +10,6 @@ type ParallaxLayerProps = {
   children: ReactNode;
 };
 
-/**
- * Subtle scroll parallax for small screens only.
- * Desktop (lg+) deliberately renders a plain, static layer so scrolling stays
- * fast and there is no scroll-linked transform work on the main thread.
- */
 export function ParallaxLayer({
   speed = 0.1,
   className,

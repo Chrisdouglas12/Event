@@ -219,8 +219,7 @@ router.get(
             },
           },
         ]),
-        // Verified money in, grouped by currency. Every supported currency is
-        // returned even when it has no paid orders yet.
+        // Return every supported currency, even with no paid orders.
         Order.aggregate([
           { $match: { status: 'paid' } },
           {

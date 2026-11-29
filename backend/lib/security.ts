@@ -167,7 +167,6 @@ export function recordViolation(ip: string, reason: string, weight = 1): boolean
   return false;
 }
 
-/** Convenience helper for routes that want to score a specific failure. */
 export function markViolation(req: Request, reason: string, weight = 1): boolean {
   return recordViolation(clientIp(req), reason, weight);
 }
@@ -206,7 +205,6 @@ export function ipFirewall(req: Request, res: Response, next: NextFunction) {
   return next();
 }
 
-/** Cheap security headers for the JSON API. */
 export function securityHeaders(_req: Request, res: Response, next: NextFunction) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");

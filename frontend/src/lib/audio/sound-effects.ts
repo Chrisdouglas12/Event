@@ -1,7 +1,3 @@
-/**
- * Zero-dependency Web Audio API sound effects and haptic vibration engine.
- * Works 100% offline in browser and PWA service worker contexts.
- */
 
 class SoundEngine {
   private ctx: AudioContext | null = null;

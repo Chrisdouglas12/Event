@@ -74,14 +74,6 @@ function ShareIcon({ className }: IconProps) {
   );
 }
 
-/**
- * Conference Details: "Plan Your Journey".
- *
- * Uses the same flat two-column landing-card as the flyer, About and gallery
- * sections: framed venue photo on the left, copy and three key facts on the
- * right. There is no route/car progress mechanic — the facts are a compact
- * grid of cards on the shared landing surface.
- */
 
 const DC_CSS = `
 .dc-js .dc-reveal{opacity:0;transform:translate3d(0,24px,0);

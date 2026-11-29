@@ -52,13 +52,6 @@ const LandingProgressContext = createContext<LandingProgressApi | null>(null);
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-/**
- * One scroll listener for the whole landing page.
- *
- * Consumers subscribe instead of adding their own scroll handlers. The current
- * snapshot is also published as CSS custom properties on <html>, so purely
- * decorative motion can stay in CSS without any React re-renders.
- */
 export function LandingProgressProvider({ children }: { children: ReactNode }) {
   const snapshot = useRef<LandingProgressSnapshot>(EMPTY);
   const subscribers = useRef(new Set<Subscriber>());

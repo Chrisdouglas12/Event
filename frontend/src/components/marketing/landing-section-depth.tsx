@@ -3,15 +3,6 @@
 import { useEffect } from "react";
 import * as THREE from "three";
 
-/**
- * Landing-only depth pass driven by three.js, using the same virtual camera
- * idea as the globe. Each card/section is projected through a PerspectiveCamera
- * as it moves away from the viewport; the resulting scale and tilt are written
- * as CSS variables so the compositor still owns the transform.
- *
- * Elements stay at normal size while in view, keep zooming out after they
- * leave (no fixed floor), and zoom back in as they return.
- */
 export function LandingSectionDepth() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -5,10 +5,6 @@ import { Header } from "@/components/marketing/header";
 import { TicketLookup } from "@/components/marketing/ticket-lookup";
 import { SITE_CONFIG } from "@/config/site";
 
-/**
- * Shared ticket-desk page body. Next.js and the SPA both render this so the
- * standalone lookup stays identical in either deployment.
- */
 export function FindMyTicketsPage() {
   return (
     <main className="landing-navy min-h-screen flex flex-col">

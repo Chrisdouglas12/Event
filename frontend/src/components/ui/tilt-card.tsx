@@ -9,11 +9,6 @@ type TiltCardProps = {
   intensity?: number;
 };
 
-/**
- * Subtle pointer-driven 3D tilt. The rect is measured once per hover, and the
- * transform is eased on rAF straight to the DOM node — no React renders, no
- * CSS transition restarting on every pointer move, and no touch-device work.
- */
 export function TiltCard({ children, className = "", intensity = 6 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 

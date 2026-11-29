@@ -11,17 +11,6 @@ import type { InlineStyle } from "@/components/marketing/inline-style";
 import { useLandingSettings } from "@/components/marketing/landing-settings";
 import { getLandingPerformance } from "@/lib/landing-performance";
 
-/**
- * "Why Attend" section on the joined landing canvas.
- *
- * The header, intro and CTA share one left rail; the three point rows sit in a
- * matching panel on the right. Both columns use the same container padding and
- * start at the same top edge on desktop and mobile, with the ghost numerals
- * hidden on small screens so the copy never gets squeezed.
- *
- * A progress rail fills the point panel as you scroll, and each row lights up
- * when it reaches the middle of the screen or when you hover / touch it.
- */
 
 const WA_CSS = `
 .wa-root{

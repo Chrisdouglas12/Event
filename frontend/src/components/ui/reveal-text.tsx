@@ -25,15 +25,6 @@ type RevealMode = "plain" | "armed" | "visible";
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/**
- * Scroll-linked word reveal.
- *
- * The server always renders the final copy so crawlers, no-JS visitors and
- * reduced-motion users see everything. Capable clients wrap each word in a
- * clipped layer and let CSS stagger it into place once the element enters the
- * viewport. There is no per-character timer or shared rAF loop: the browser
- * composites the whole reveal, and it only plays once per mount.
- */
 export function RevealText({
   text,
   as = "p",

@@ -1,9 +1,3 @@
-/**
- * Calling codes, ISO country codes and currency codes for the registration
- * country picker. The list mirrors `COUNTRIES` so every option can show a flag,
- * a phone prefix and a currency symbol (falling back to the flag when the
- * currency has no single, recognisable symbol).
- */
 
 type CountryMeta = {
   iso2: string;

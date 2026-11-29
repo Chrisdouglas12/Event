@@ -1,10 +1,4 @@
-/**
- * Shared, tiny state store for the landing page's 3D journey filament.
- *
- * The grip writes here on pointer/keyboard input and LandingDepth reads it once
- * per rendered frame. Keeping it outside React avoids a scroll/pointer-driven
- * re-render loop in the WebGL layer and lets the SPA reuse the same control.
- */
+
 
 export type JourneyControlSnapshot = Readonly<{
   /** -1..1 lateral orbit. */

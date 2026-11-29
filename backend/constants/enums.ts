@@ -63,14 +63,9 @@ export const CURRENCIES = [
 
 export type Currency = (typeof CURRENCIES)[number];
 
-// CURRENCY → PROVIDER ROUTING
-//
-// Single source of truth for which payment provider handles which currency.
-//   - NGN → Paystack
-//   - USD and everything else → Flutterwave (cards and local African methods)
-// The added codes are the African currencies Flutterwave accepts for card
-// payments, including EGP/MAD and both CFA franc zones. Minor-unit handling
-// for zero-decimal currencies lives in constants/currency-rates.ts.
+// NGN routes to Paystack; USD and all other currencies route to Flutterwave.
+// Flutterwave accepts the listed African currencies for card payments.
+// Minor units live in constants/currency-rates.ts.
 //
 // Using `satisfies Record<Currency, PaymentProvider>` means adding a new
 // currency to CURRENCIES will fail type-checking until a mapping is added.
@@ -97,11 +92,7 @@ export const CURRENCY_PROVIDER_MAP = {
   ZMW: 'flutterwave',
 } as const satisfies Record<Currency, PaymentProvider>;
 
-/**
- * Returns the payment provider that must be used for a given currency.
- * Throws if the currency is not in CURRENCIES (defensive against bad input
- * from untrusted sources such as request bodies).
- */
+/** Throws on unsupported currencies, including untrusted request input. */
 export function providerForCurrency(currency: string): PaymentProvider {
   if (!(currency in CURRENCY_PROVIDER_MAP)) {
     throw new Error(`Unsupported currency: ${currency}`);
@@ -109,10 +100,7 @@ export function providerForCurrency(currency: string): PaymentProvider {
   return CURRENCY_PROVIDER_MAP[currency as Currency];
 }
 
-/**
- * True if the given provider is the correct one for the given currency.
- * Useful for guarding payment-initiation payloads.
- */
+/** Guards payment-initiation payloads. */
 export function isProviderValidForCurrency(
   provider: string,
   currency: string,

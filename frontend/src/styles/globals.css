@@ -183,9 +183,6 @@ html.lenis body {
     0 0 70px rgba(115, 204, 255, 0.2);
 }
 
-/* CSS flag belts for the static tier. They sit in the same globe slot as the
-   poster and animate only transforms, so low-end devices still see the flags
-   travel around the Earth without a second WebGL scene. */
 .globe-flags {
   --ring-radius: calc(min(70vw, 290px) * 0.58);
   --ring-tilt: 68deg;
@@ -487,7 +484,6 @@ html.perf-full .image-frame:hover .photo-veil {
   }
 }
 
-/* Clean rounded frame shared by every photo on the landing page. */
 .image-frame {
   border: 0;
   border-radius: 16px;
@@ -809,8 +805,7 @@ html.perf-full .image-frame:hover .photo-veil {
   clip-path: none;
 }
 
-/* Ambient section paintings are removed inside the joined flow: Why Attend,
-   Ministers and every card below now sit on the same flat canvas. */
+/* Joined flow uses one flat canvas; ambient layers stay off. */
 .joined-flow .wa-bg,
 .joined-flow .wa-dots,
 .joined-flow .wa-spot,
@@ -833,8 +828,6 @@ html.perf-full .image-frame:hover .photo-veil {
   perspective: none;
 }
 
-/* Header + both ministers sit on the same continuous sheet as the sections
-   below — no separate corners, borders or shadows inside the joined card. */
 .joined-flow .ms-joined {
   overflow: hidden;
   border: 0;
@@ -1349,7 +1342,6 @@ html.perf-full .image-frame:hover .photo-veil {
   );
 }
 
-/* Header + cards are one flat joined surface. */
 .ms-joined {
   position: relative;
   z-index: 2;
@@ -1398,8 +1390,6 @@ html.perf-full .image-frame:hover .photo-veil {
   background: #ffffff;
 }
 
-/* Registration shares the landing page's navy/mint language, typography and
-   chamfered plates while keeping the same white canvas as the main header. */
 .register-shell {
   --ink: #0e1020;
   --mint: #8ee3d6;

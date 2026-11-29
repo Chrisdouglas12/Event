@@ -24,17 +24,6 @@ function easeOutBack(t: number) {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 }
 
-/**
- * Globe-orbit intro.
- *
- * The camera starts far away, throws the Earth toward the viewer with a soft
- * overshoot, spins the two flag belts, then dissolves into the landing page.
- * The HOREMOW logo is carried on its own orbit and also appears as a crisp
- * HTML lockup with the welcome message.
- *
- * The brand lockup is visible from 0s; the WebGL animation plays behind it
- * and the overlay dissolves as soon as the globe arrives.
- */
 export function SplashScreen() {
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const previousOverflowRef = useRef("");

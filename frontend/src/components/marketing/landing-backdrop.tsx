@@ -4,12 +4,6 @@ import { useEffect, useRef } from "react";
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-/**
- * Fixed camp photo behind the landing content. Scroll altitude is written as
- * CSS variables so the photo can pull back with the WebGL scene, giving the
- * same "drone rising" feel while keeping the layer cheap and reduced-motion
- * friendly.
- */
 export function LandingBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
 

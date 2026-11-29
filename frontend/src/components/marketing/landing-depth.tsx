@@ -14,17 +14,6 @@ import {
   type TravelModelKind,
 } from "@/lib/travel-models";
 
-/**
- * One persistent WebGL layer behind the whole landing page.
- *
- * The page is navy from hero to footer. As each section enters the viewport,
- * this layer eases into a travel "chapter": aircraft over the hero/why section,
- * cars on a road through the people sections, and ships on a sea lane around
- * the CTA/about sections. All motion uses the same damped scroll value and one
- * clock, so vehicles, route guides and the camera stay in time. Scrolling down
- * also lifts the camera like a rising drone, shrinking the whole scene; scrolling
- * up brings it back to normal size.
- */
 
 type SceneName = "hero" | "air" | "road" | "sea" | "arrival";
 

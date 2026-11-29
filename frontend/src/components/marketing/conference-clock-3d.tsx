@@ -19,18 +19,6 @@ type ConferenceClock3DProps = {
   className?: string;
 };
 
-/**
- * A custom 3D conference clock (three.js).
- *
- *  - Graphite metal case + bezel with a mint lip, lit by a studio environment
- *  - Dial printed with the conference name (top arc) and the theme (bottom arc)
- *  - The logo sits in the centre, the hands turn over it
- *  - The hands show the COUNTDOWN: they sweep backwards as the time runs down
- *    (seconds hand = seconds left, minute hand = minutes left, hour hand = hours left)
- *  - Tilts toward the pointer, sways on its own on touch screens
- *  - Pauses when off-screen; reduced-motion users get no sway
- */
-
 
 function fitFont(
   ctx: CanvasRenderingContext2D,

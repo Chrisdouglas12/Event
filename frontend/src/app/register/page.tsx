@@ -311,10 +311,6 @@ function StepProgress({ step }: { step: number }) {
   );
 }
 
-/**
- * Cross-platform flag badge. Emoji flags fail on Windows desktop, so the
- * registration form uses small flag images with an ISO-code fallback.
- */
 function FlagImage({
   iso2,
   label,
@@ -355,10 +351,6 @@ function FlagImage({
   );
 }
 
-/**
- * Compact searchable currency picker. The old grid of 18 buttons took over the
- * payment step; this keeps the full choice one click away without the clutter.
- */
 function CurrencyPicker({
   value,
   pricesMinor,
@@ -852,10 +844,6 @@ function Tally({
   );
 }
 
-/**
- * Searchable country/state picker. Keeps focus while filtering and supports
- * arrow keys + Enter, matching the behaviour of the original full form.
- */
 function SearchableSelect({
   id,
   value,
@@ -1175,9 +1163,6 @@ function RegistrationLayout({
   );
 }
 
-/* =========================================================================
- * Main component: functional registration flow in the step-by-step UI.
- * ========================================================================= */
 
 export default function RegisterPage() {
   const router = useRouter();

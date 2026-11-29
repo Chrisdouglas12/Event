@@ -1,10 +1,3 @@
-/**
- * Timeline-style divider used between the joined landing sections.
- *
- * It is also a scroll waypoint: LandingProgressProvider reads the data
- * attributes so the landing scene stays in sync with the active section.
- * Purely decorative, so it costs no JavaScript of its own.
- */
 export function TimelineDivider({
   label = "Waypoint",
   scene = "road",

@@ -8,13 +8,6 @@ import { RevealText } from "@/components/ui/reveal-text";
 import type { InlineStyle } from "@/components/marketing/inline-style";
 import { getLandingPerformance } from "@/lib/landing-performance";
 
-/**
- * AboutPreview — "About The Movement"
- *
- * Uses the same two-column landing-card layout as the "Spread the Word"
- * flyer section: framed photo stage on the left, kicker/heading/body/actions
- * on the right. The About copy, Founded chip, stats and magnetic CTA are kept.
- */
 
 const AP_CSS = `
 .ap-js .ap-reveal{opacity:0;transform:translate3d(0,20px,0);

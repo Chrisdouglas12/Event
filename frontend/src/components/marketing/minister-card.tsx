@@ -23,23 +23,6 @@ export interface MinisterProps {
   };
 }
 
-/**
- * Minister card — same design language as AboutPreview / DetailsCard:
- *
- *  - Slanted card surface (clip-path) on the light mint background.
- *  - Living background inside the card: mint blobs, dot grid + spotlight
- *    that track the pointer; on touch they drift with the scroll.
- *  - Portrait is a clean, rounded crop that keeps the minister in close view.
- *  - Inside `.ms-group`, the two cards become one joined surface on desktop:
- *    one row, one slant, one shadow, with a hairline divider between them.
- *  - Reveal-on-scroll via IntersectionObserver (same pattern), type-in
- *    header via RevealText.
- *  - Socials upgraded to the magnetic + shine pill from the CTAs.
- *
- * All motion is written to CSS variables (no React re-renders). Reduced-motion
- * users get the static card.
- */
-
 const MC_CSS = `
 .mc-card{--p:0;--px:0;--py:0;--mx:72%;--my:26%;--mc-slant:18px;position:relative;
   clip-path:polygon(0 var(--mc-slant),100% 0,100% 100%,0 100%);
