@@ -40,12 +40,24 @@ export function JourneyHandle() {
     // it and the static backdrop carries the scene instead.
     if (!getLandingPerformance().journeyWebgl) return;
 
+    let lastProgress = "";
+    let lastLabel = "";
+    let lastScene = "";
+
     const apply = (snapshot: LandingProgressSnapshot) => {
-      if (meterRef.current) {
-        meterRef.current.style.transform = `scaleX(${snapshot.progress.toFixed(5)})`;
+      const progress = snapshot.progress.toFixed(5);
+      if (meterRef.current && progress !== lastProgress) {
+        meterRef.current.style.transform = `scaleX(${progress})`;
+        lastProgress = progress;
       }
-      if (labelRef.current) labelRef.current.textContent = snapshot.activeLabel;
-      if (sceneRef.current) sceneRef.current.textContent = snapshot.activeScene;
+      if (labelRef.current && snapshot.activeLabel !== lastLabel) {
+        labelRef.current.textContent = snapshot.activeLabel;
+        lastLabel = snapshot.activeLabel;
+      }
+      if (sceneRef.current && snapshot.activeScene !== lastScene) {
+        sceneRef.current.textContent = snapshot.activeScene;
+        lastScene = snapshot.activeScene;
+      }
     };
 
     if (progressApi) return progressApi.subscribe(apply);

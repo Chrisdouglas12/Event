@@ -476,6 +476,18 @@ export function LandingDepth() {
       }
 
       const waypointColor = new THREE.Color();
+      const pulsePoint = new THREE.Vector3();
+      const camTarget = {
+        x: 0,
+        y: 0,
+        z: 0,
+        pullback: 0,
+        rise: 0,
+        lookX: 0,
+        lookY: 0,
+        roll: 0,
+      };
+      let lastOpacity = -1;
 
       // Cache section offsets and document height instead of reading layout on
       // every scroll frame. getBoundingClientRect()/scrollHeight in a scroll
@@ -662,10 +674,6 @@ export function LandingDepth() {
 
       void loadVehicles();
 
-      const darkColor = new THREE.Color(0x8ee3d6);
-      const lightColor = new THREE.Color(0x0e5f57);
-      const currentColor = darkColor.clone();
-
       const timer = new THREE.Timer();
       timer.connect(document);
       let raf = 0;
@@ -702,7 +710,11 @@ export function LandingDepth() {
         // Stay visible across the landing sections and fade only near the footer.
         const envelope = 1 - smooth((progress - 0.94) / 0.06);
         sceneEnvelope = envelope;
-        renderer.domElement.style.opacity = String(Math.min(1, envelope * 2));
+        const opacity = Math.min(1, envelope * 2);
+        if (Math.abs(opacity - lastOpacity) > 0.01) {
+          renderer.domElement.style.opacity = String(opacity);
+          lastOpacity = opacity;
+        }
         if (envelope <= 0.01) return;
         const controls = journeyControls.get();
 
@@ -750,7 +762,7 @@ export function LandingDepth() {
         journey.rotation.z = Math.sin(time * 0.16) * 0.035 + controls.yaw * 0.05;
         journey.scale.setScalar(mix(journey.scale.x, controls.dragging ? 1.08 : 1, damp(4)));
 
-        const pulsePoint = journeyCurve.getPoint(progress);
+        journeyCurve.getPoint(progress, pulsePoint);
         pulse.position.copy(pulsePoint);
         pulseHalo.position.copy(pulsePoint);
         pulseHalo.scale.setScalar(
@@ -780,23 +792,27 @@ export function LandingDepth() {
           vehicle.group.scale.setScalar(scale);
         });
 
-        const camTarget = SCENES.reduce(
-          (acc, name) => {
-            const cfg = SCENE_CAMERA[name];
-            const shot = CAMERA_SHOTS[name];
-            const w = sceneWeights[name];
-            acc.x += cfg.x * w;
-            acc.y += cfg.y * w;
-            acc.z += cfg.z * w;
-            acc.pullback += shot.pullback * w;
-            acc.rise += shot.rise * w;
-            acc.lookX += shot.lookX * w;
-            acc.lookY += shot.lookY * w;
-            acc.roll += shot.roll * w;
-            return acc;
-          },
-          { x: 0, y: 0, z: 0, pullback: 0, rise: 0, lookX: 0, lookY: 0, roll: 0 }
-        );
+        camTarget.x = 0;
+        camTarget.y = 0;
+        camTarget.z = 0;
+        camTarget.pullback = 0;
+        camTarget.rise = 0;
+        camTarget.lookX = 0;
+        camTarget.lookY = 0;
+        camTarget.roll = 0;
+        for (const name of SCENES) {
+          const cfg = SCENE_CAMERA[name];
+          const shot = CAMERA_SHOTS[name];
+          const w = sceneWeights[name];
+          camTarget.x += cfg.x * w;
+          camTarget.y += cfg.y * w;
+          camTarget.z += cfg.z * w;
+          camTarget.pullback += shot.pullback * w;
+          camTarget.rise += shot.rise * w;
+          camTarget.lookX += shot.lookX * w;
+          camTarget.lookY += shot.lookY * w;
+          camTarget.roll += shot.roll * w;
+        }
         camera.position.x = mix(
           camera.position.x,
           camTarget.x + camTarget.lookX * 0.45 + pointer.x * 0.35 + controls.yaw * 0.55,
@@ -833,15 +849,10 @@ export function LandingDepth() {
         );
         camera.rotation.z = cameraRoll;
 
-        currentColor.copy(darkColor);
-        tracked.forEach(({ mat, base, scene }) => {
-          const sceneWeight = scene ? sceneWeights[scene] : 1;
-          mat.opacity = base * envelope * sceneWeight;
-          if (!scene) {
-            const colored = mat as Three.MeshBasicMaterial | Three.PointsMaterial;
-            colored.color?.copy(currentColor);
-          }
-        });
+        for (const item of tracked) {
+          const sceneWeight = item.scene ? sceneWeights[item.scene] : 1;
+          item.mat.opacity = item.base * envelope * sceneWeight;
+        }
 
         // Waypoint markers brighten as the reader reaches their section, making
         // the connection between sections legible in 3D as well as on the rail.

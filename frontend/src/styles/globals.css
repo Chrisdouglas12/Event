@@ -39,21 +39,9 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Lenis adds these classes only while landing smooth scrolling is active. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent],
-.lenis [data-lenis-prevent-wheel],
-.lenis [data-lenis-prevent-touch] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+/* Landing uses the browser's native scroll path, like every other page. */
+.native-smooth-scroll {
+  scroll-behavior: smooth;
 }
 
 /* Numerals for countdowns */

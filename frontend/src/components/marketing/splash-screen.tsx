@@ -460,7 +460,7 @@ export function SplashScreen() {
               width={SITE_CONFIG.logo.width}
               height={SITE_CONFIG.logo.height}
               priority
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-11 w-auto translate-y-[5px] object-contain sm:h-[52px]"
               style={{ width: "auto" }}
             />
           </div>
