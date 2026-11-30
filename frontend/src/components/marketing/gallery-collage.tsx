@@ -206,7 +206,7 @@ export function GalleryCollage() {
                   {GALLERY_PHOTOS.map((photo, index) => (
                     <div
                       key={`${copy}-${photo.src}`}
-                      className="mr-5 w-[86vw] max-w-[860px] shrink-0 sm:mr-6 sm:w-[82vw] lg:w-[860px]"
+                      className="mr-5 w-[80vw] max-w-[720px] shrink-0 sm:mr-6 sm:w-[74vw] lg:w-[720px]"
                     >
                       <button
                         type="button"
@@ -214,13 +214,13 @@ export function GalleryCollage() {
                         onClick={() => setLightboxIdx(index)}
                         className="image-frame gc-photo group relative block w-full overflow-hidden bg-[#0E1020] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A6E]"
                       >
-                        <span aria-hidden className="gc-photo-image-wrap relative block aspect-[4/3] w-full overflow-hidden">
+                        <span aria-hidden className="gc-photo-image-wrap relative block aspect-[16/10] w-full overflow-hidden">
                           <Image
                             src={photo.src}
                             alt={photo.alt}
                             fill
                             loading="lazy"
-                            sizes="(max-width: 640px) 86vw, (max-width: 1024px) 82vw, 860px"
+                            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 74vw, 720px"
                             className="gc-photo-image object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                           />
                         </span>
