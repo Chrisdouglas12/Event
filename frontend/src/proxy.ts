@@ -45,7 +45,7 @@ export function proxy(request: NextRequest) {
     "img-src 'self' data: blob: https://cdn.jsdelivr.net https://unpkg.com",
     "font-src 'self' data:",
     `connect-src ${connectSource}`,
-    "frame-src https://challenges.cloudflare.com https://www.google.com",
+    "frame-src https://challenges.cloudflare.com https://www.google.com https://www.youtube.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",

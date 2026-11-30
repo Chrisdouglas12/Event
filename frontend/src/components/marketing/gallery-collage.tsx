@@ -155,8 +155,8 @@ export function GalleryCollage() {
     >
       <style dangerouslySetInnerHTML={{ __html: GC_CSS }} />
 
-      <div className="px-[3px] sm:px-8 lg:px-8 xl:px-10">
-        <div className="landing-card relative overflow-hidden">
+      <div className="px-6 py-8 sm:px-10 sm:py-10 lg:px-12">
+        <div className="landing-card relative mx-auto max-w-4xl overflow-hidden">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#8EE3D6] opacity-[0.10] blur-3xl"
@@ -206,7 +206,7 @@ export function GalleryCollage() {
                   {GALLERY_PHOTOS.map((photo, index) => (
                     <div
                       key={`${copy}-${photo.src}`}
-                      className="mr-5 w-[84vw] max-w-[600px] shrink-0 sm:mr-6 sm:w-[62vw] lg:w-[600px]"
+                      className="mr-5 w-[86vw] max-w-[860px] shrink-0 sm:mr-6 sm:w-[82vw] lg:w-[860px]"
                     >
                       <button
                         type="button"
@@ -220,7 +220,7 @@ export function GalleryCollage() {
                             alt={photo.alt}
                             fill
                             loading="lazy"
-                            sizes="(max-width: 640px) 84vw, (max-width: 1024px) 62vw, 600px"
+                            sizes="(max-width: 640px) 86vw, (max-width: 1024px) 82vw, 860px"
                             className="gc-photo-image object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                           />
                         </span>

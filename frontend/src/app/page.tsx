@@ -11,6 +11,7 @@ import { MinisterCard } from "@/components/marketing/minister-card";
 import { DetailsCard } from "@/components/marketing/details-card";
 import { AboutPreview } from "@/components/marketing/about-preview";
 import { GalleryCollage } from "@/components/marketing/gallery-collage";
+import { ConferenceVideo } from "@/components/marketing/conference-video";
 import { FlyerSection } from "@/components/marketing/flyer-section";
 import { Footer } from "@/components/marketing/footer";
 import { TimelineDivider } from "@/components/ui/timeline-divider";
@@ -121,6 +122,8 @@ export default function HomePage() {
               <AboutPreview />
               <TimelineDivider label="Gallery" scene="sea" />
               <GalleryCollage />
+              <TimelineDivider label="Video" scene="sea" />
+              <ConferenceVideo />
               <TimelineDivider label="Flyer" scene="arrival" />
               <FlyerSection />
             </div>
