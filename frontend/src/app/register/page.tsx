@@ -1065,10 +1065,10 @@ function RegistrationLayout({
     <div className="register-shell register-premium-bg flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex flex-1 flex-col items-center justify-start px-4 pb-10 pt-4 sm:pb-14 sm:pt-6">
+      <main className="flex flex-1 flex-col items-center justify-start px-4 pb-10 pt-4 sm:pb-14 sm:pt-6 lg:px-10 lg:pb-16 lg:pt-10">
         <div className="flex w-full max-w-[700px] flex-col items-center">
           <StepProgress step={step} />
-          <div className="register-premium-card w-full overflow-hidden rounded-[4px] bg-white">
+          <div className="register-premium-card w-full overflow-hidden rounded-[4px]">
             <div className="register-top-plate flex min-w-0 items-center justify-between gap-2 rounded-t-[4px] px-4 py-4 text-[#0E1020] sm:px-12 sm:py-5">
               <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#8EE3D6] to-transparent" />
               <div className="relative z-10 flex min-w-0 items-center gap-2 sm:gap-4">
