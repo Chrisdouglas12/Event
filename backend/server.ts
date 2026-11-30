@@ -9,6 +9,8 @@ import authRoutes from "./routes/auth.ts";
 import scanRoutes from "./routes/scans.ts";
 import settingsRoutes from "./routes/settings.ts";
 import resourceRoutes from "./routes/resources.ts";
+import countryRoutes from "./routes/countries.ts";
+import flagRoutes from "./routes/flags.ts";
 import adminRoutes from "./routes/admin.ts";
 import {
   ipFirewall,
@@ -171,6 +173,8 @@ app.use("/api", authRoutes);
 app.use("/api", scanRoutes);
 app.use("/api", settingsRoutes);
 app.use("/api", resourceRoutes);
+app.use("/api", countryRoutes);
+app.use("/api", flagRoutes);
 app.use("/api", adminRoutes);
 
 app.use((_req: Request, res: Response) => {

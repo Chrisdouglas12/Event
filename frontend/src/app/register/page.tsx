@@ -338,8 +338,7 @@ function FlagImage({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`https://flagcdn.com/w40/${lower}.png`}
-      srcSet={`https://flagcdn.com/w20/${lower}.png 1x, https://flagcdn.com/w40/${lower}.png 2x`}
+      src={`${API_BASE}/api/flags/${lower}.png`}
       width={24}
       height={16}
       alt={label ? `${label} flag` : ""}
@@ -1442,17 +1441,20 @@ export default function RegisterPage() {
 
     let cancelled = false;
     setStatesLoading(true);
-    fetch("https://countriesnow.space/api/v0.1/countries/states", {
+    fetch(`${API_BASE}/api/countries/states`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ country: selected }),
     })
-      .then((response) => response.json())
+      .then(async (response) => {
+        if (!response.ok) throw new Error("States request failed");
+        return response.json();
+      })
       .then((data) => {
         if (cancelled) return;
-        const names = Array.isArray(data?.data?.states)
-          ? data.data.states
-              .map((entry: { name?: string }) => String(entry?.name || "").trim())
+        const names = Array.isArray(data?.states)
+          ? data.states
+              .map((entry: string) => String(entry || "").trim())
               .filter(Boolean)
               .sort((a: string, b: string) => a.localeCompare(b))
           : [];
